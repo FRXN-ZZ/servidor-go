@@ -17,7 +17,9 @@ func main() {
 	http.HandleFunc("/", manejadorRaiz)
 	http.HandleFunc("/bye", manejadorBye)
 
-	fmt.Println("Servidor escuchando en el puerto 8080...")
-
-	http.ListenAndServe(":8080", nil)
+	fmt.Println("Servidor escuchando en http://localhost:8080")
+	err := http.ListenAndServe(":8080", nil)
+	if err != nil {
+		fmt.Println("Error al iniciar el servidor:", err)
+	}
 }
